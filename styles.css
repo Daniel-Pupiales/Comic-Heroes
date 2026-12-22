@@ -1,0 +1,1290 @@
+/* ==========================================================================
+   CYBER-VERSE STUDIOS — ESTILOS MARVEL COMICS + VILLANO VERDE/NEGRO/MORADO
+   ========================================================================== */
+:root {
+  --ink: #06070d;
+  --marvel-red: #e62429;
+  --hero-accent: #00e5ff;
+  --hero-glow: rgba(0, 229, 255, 0.45);
+  --toxic-green: #39ff14;
+  --villain-purple: #7c00ff;
+  --villain-black: #0a0612;
+  --gold: #ffe600;
+  --font-comic: 'Bangers', 'Impact', cursive;
+  --font-tech: 'Russo One', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+body.theme-cyan {
+  --hero-accent: #00e5ff;
+  --hero-glow: rgba(0, 229, 255, 0.5);
+}
+body.theme-red {
+  --hero-accent: #ff2a5f;
+  --hero-glow: rgba(255, 42, 95, 0.52);
+}
+body.theme-gold {
+  --hero-accent: #ffe600;
+  --hero-glow: rgba(255, 230, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: #ffffff;
+  background-color: #070710;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(0, 229, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 35%, rgba(124, 0, 255, 0.22), transparent 45%),
+    radial-gradient(circle at 75% 80%, rgba(57, 255, 20, 0.1), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px;
+  overflow-x: hidden;
+}
+
+.text-toxic {
+  color: var(--toxic-green);
+}
+
+/* ================= FLASH DE IMPACTO MARVEL ================= */
+.impact-flash {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+/* ================= INTRO MARVEL STUDIOS ================= */
+.marvel-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #3b0812 0%, #09060d 72%);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.marvel-intro.hidden-intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-flip-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(-15deg, rgba(230, 36, 41, 0.14) 0 18px, transparent 18px 36px),
+    radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+  background-size: 100% 100%, 16px 16px;
+  animation: introPulse 3s ease-in-out infinite;
+}
+
+@keyframes introPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.03); }
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 28px;
+  max-width: 640px;
+}
+
+.marvel-red-box {
+  display: inline-block;
+  background: var(--marvel-red);
+  padding: 10px 34px;
+  border: 6px solid #ffffff;
+  box-shadow: 10px 10px 0 var(--ink), 0 0 45px rgba(230, 36, 41, 0.7);
+  transform: skewX(-6deg);
+}
+
+.marvel-logo-text {
+  font-family: var(--font-comic);
+  font-size: clamp(3rem, 7.5vw, 5.2rem);
+  letter-spacing: 5px;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.marvel-studios-sub {
+  font-family: var(--font-tech);
+  letter-spacing: 8px;
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-top: 12px;
+  text-shadow: 0 3px 14px rgba(230, 36, 41, 0.8);
+}
+
+.intro-tagline {
+  margin: 18px 0 22px;
+  font-size: 1.15rem;
+  color: #e2e8f0;
+}
+
+.intro-hero-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.intro-label {
+  font-family: var(--font-tech);
+  font-size: 0.92rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.intro-input {
+  width: 280px;
+  text-align: center;
+  font-family: var(--font-comic);
+  font-size: 2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #ffffff;
+  border: 5px solid var(--ink);
+  border-radius: 14px;
+  padding: 6px 14px;
+  box-shadow: 6px 6px 0 var(--hero-accent);
+  outline: none;
+}
+
+.comic-cta-btn {
+  cursor: pointer;
+  font-family: var(--font-comic);
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 12px 30px;
+  border: 5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 var(--ink);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comic-cta-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.comic-secondary-btn {
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: #1e293b;
+  color: #ffffff;
+  padding: 12px 24px;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* ================= HUD SUPERIOR ================= */
+.marvel-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 20px;
+  background: rgba(7, 7, 16, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 4px solid var(--marvel-red);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.hud-marvel-tag {
+  background: var(--marvel-red);
+  color: #ffffff;
+  font-family: var(--font-comic);
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  padding: 2px 12px;
+  border: 3px solid #ffffff;
+  transform: skewX(-6deg);
+}
+
+.hud-hero-pill {
+  background: var(--hero-accent);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 3px solid var(--ink);
+}
+
+.hud-progress-track {
+  flex: 1;
+  max-width: 340px;
+  height: 14px;
+  background: #17152e;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hud-progress-fill {
+  height: 100%;
+  width: 6%;
+  background: linear-gradient(90deg, var(--hero-accent), var(--gold), var(--toxic-green));
+}
+
+.hud-shield-box {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 4px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.hud-ctrl-btn {
+  cursor: pointer;
+  background: #1b1a36;
+  color: #cbd5e1;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 5px 11px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+
+.hud-ctrl-btn.active {
+  background: var(--hero-accent);
+  color: var(--ink);
+}
+
+/* ================= CAPÍTULOS Y VIÑETAS 3D ================= */
+.comic-universe {
+  padding-top: 76px;
+}
+
+.comic-chapter {
+  max-width: 1200px;
+  margin: 0 auto 125px;
+  padding: 20px 26px;
+}
+
+.chapter-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  background: var(--ink);
+  border: 5px solid var(--hero-accent);
+  padding: 8px 22px;
+  transform: skewX(-6deg);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.boss-banner {
+  border-color: var(--toxic-green);
+  box-shadow: 9px 9px 0 var(--villain-purple);
+}
+
+.chap-num {
+  background: var(--marvel-red);
+  color: #ffffff;
+  font-family: var(--font-comic);
+  font-size: 1.45rem;
+  letter-spacing: 2px;
+  padding: 2px 12px;
+}
+
+.chap-name {
+  font-family: var(--font-comic);
+  font-size: 1.75rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+/* Escenario con overflow visible para PERSONAJES SALIDOS DE PANTALLA */
+.panel-stage {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  margin-bottom: 58px;
+}
+
+.panel-frame {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  border: 8px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 14px 14px 0 var(--ink), 0 0 0 3px rgba(255, 255, 255, 0.14);
+  background: #0b0a18;
+}
+
+.cover-frame {
+  height: 640px;
+  border-color: var(--ink);
+  box-shadow: 16px 16px 0 var(--ink), 0 0 40px var(--hero-glow);
+}
+
+.boss-frame {
+  height: 560px;
+  border-color: var(--toxic-green);
+  box-shadow: 16px 16px 0 var(--villain-purple), 0 0 45px rgba(57, 255, 20, 0.35);
+}
+
+.slash-left {
+  transform: rotate(-0.9deg);
+}
+
+.slash-right {
+  transform: rotate(0.9deg);
+}
+
+.panel-bg {
+  position: absolute;
+  top: -10%;
+  left: -6%;
+  width: 112%;
+  height: 120%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.halftone-mask {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.25) 1.5px, transparent 1.5px);
+  background-size: 9px 9px;
+  pointer-events: none;
+}
+
+/* Caja amarilla estilo Marvel Comics */
+.marvel-caption {
+  position: absolute;
+  z-index: 12;
+  max-width: 450px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.4px;
+  padding: 11px 16px;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.cap-tl { top: 20px; left: 22px; transform: rotate(-1deg); }
+.cap-tr { top: 20px; right: 22px; transform: rotate(1deg); }
+
+/* ================= PORTADA ================= */
+.cover-masthead {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 42;
+  text-align: center;
+  width: min(92%, 690px);
+}
+
+.issue-stamp {
+  display: inline-block;
+  background: var(--marvel-red);
+  color: #ffffff;
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  padding: 5px 16px;
+  border: 3px solid #ffffff;
+  box-shadow: 5px 5px 0 var(--ink);
+  margin-bottom: 10px;
+}
+
+.marvel-comic-title {
+  font-family: var(--font-comic);
+  font-size: clamp(3.3rem, 7vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-line-1 {
+  color: #ffffff;
+  text-shadow: 5px 5px 0 var(--ink), -3px -3px 0 var(--ink), 0 0 24px var(--hero-glow);
+}
+
+.title-line-2 {
+  color: var(--hero-accent);
+  transform: rotate(-2deg);
+  text-shadow: 5px 5px 0 var(--ink), -3px -3px 0 var(--ink);
+}
+
+.cover-pitch {
+  margin: 12px auto 12px;
+  max-width: 550px;
+  background: rgba(6, 7, 13, 0.92);
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 1rem;
+  box-shadow: 6px 6px 0 var(--villain-purple);
+}
+
+.suit-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(6, 7, 13, 0.9);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 3px solid var(--hero-accent);
+}
+
+.suit-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.suit-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  cursor: pointer;
+}
+.dot-cyan { background: #00e5ff; }
+.dot-red { background: #ff2a5f; }
+.dot-gold { background: #ffe600; }
+.suit-dot.active { transform: scale(1.22); box-shadow: 0 0 12px #ffffff; }
+
+.scroll-start-pill {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  text-decoration: none;
+  background: var(--marvel-red);
+  color: #ffffff;
+  font-family: var(--font-comic);
+  font-size: 1.55rem;
+  letter-spacing: 2px;
+  padding: 10px 28px;
+  border: 5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+/* ================= PERSONAJES SALIDOS DE PANTALLA ================= */
+.pop-char {
+  position: absolute;
+  z-index: 32;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.pop-char img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 18px rgba(0, 229, 255, 0.25));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+}
+
+.pop-char[data-actor="villain"] img {
+  filter: drop-shadow(0 26px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(57, 255, 20, 0.42));
+}
+
+.pop-char:hover img {
+  transform: scale(1.07) translateY(-10px);
+}
+
+.pop-char.hit-bounce img {
+  animation: squashPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes squashPop {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.15, 0.85); }
+  55% { transform: scale(0.9, 1.14) translateY(-16px); }
+  100% { transform: scale(1, 1); }
+}
+
+.char-badge-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--hero-accent);
+  color: var(--ink);
+  font-family: var(--font-comic);
+  font-size: 1.25rem;
+  letter-spacing: 1.5px;
+  padding: 2px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.villain-tag {
+  background: var(--toxic-green);
+  color: var(--ink);
+  box-shadow: 0 0 14px var(--toxic-green);
+}
+
+/* Posiciones portada — personajes saliendo en 3D fuera de los marcos */
+.cover-hero { width: 390px; left: -58px; bottom: -68px; z-index: 38; }
+.cover-villain { width: 410px; right: -64px; bottom: -64px; z-index: 38; }
+.cover-nova { width: 170px; left: 42px; top: 14px; z-index: 40; }
+
+/* Posiciones capítulos */
+.pos-left-hero { width: 370px; left: -55px; bottom: -64px; }
+.pos-right-hero { width: 385px; right: -55px; bottom: -64px; }
+.pos-right-villain { width: 395px; right: -62px; bottom: -60px; }
+.pos-left-villain { width: 390px; left: -62px; bottom: -60px; }
+.pos-top-nova { width: 175px; left: 42%; top: -68px; z-index: 40; }
+
+/* Posiciones Boss Fight */
+.boss-hero { width: 405px; left: -52px; bottom: -62px; z-index: 38; }
+.boss-villain { width: 485px; right: -65px; bottom: -56px; z-index: 38; }
+
+.float-nova {
+  animation: novaFloat 3.1s ease-in-out infinite;
+}
+
+@keyframes novaFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -18px; }
+}
+
+/* ================= GLOBOS DE DIÁLOGO CON VOZ ================= */
+.comic-bubble {
+  position: absolute;
+  z-index: 44;
+  max-width: 345px;
+  background: #fffef5;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+  padding: 13px 16px;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.bubble-villain {
+  background: #170829;
+  color: #f3e8ff;
+  border-color: var(--toxic-green);
+  box-shadow: 8px 8px 0 var(--villain-purple);
+}
+
+.bubble-nova {
+  background: #e6fbff;
+}
+
+.bubble-hero {
+  background: #fffde0;
+}
+
+.bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.speaker-villain { color: var(--toxic-green); font-weight: 800; font-size: 0.88rem; }
+.speaker-hero { color: #d90429; font-weight: 800; font-size: 0.88rem; }
+.speaker-nova { color: #0284c7; font-weight: 800; font-size: 0.88rem; }
+
+.speak-btn {
+  cursor: pointer;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.85rem;
+}
+
+.pos-b-tr { top: 112px; right: 275px; }
+.pos-b-bl { bottom: 26px; left: 280px; }
+.pos-b-tl { top: 118px; left: 275px; }
+.pos-b-br { bottom: 26px; right: 280px; }
+
+/* ================= ONOMATOPEYAS MARVEL ================= */
+.sfx-sticker {
+  position: absolute;
+  z-index: 45;
+  font-family: var(--font-comic);
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+  padding: 5px 20px;
+  border: 5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 7px 7px 0 var(--ink);
+  pointer-events: none;
+}
+
+.sfx-cover-boom {
+  top: 24px;
+  right: 26px;
+  background: var(--marvel-red);
+  color: var(--gold);
+  transform: rotate(10deg);
+}
+
+.sfx-toxic {
+  background: var(--villain-black);
+  color: var(--toxic-green);
+  border-color: var(--toxic-green);
+  box-shadow: 7px 7px 0 var(--villain-purple);
+}
+
+.sfx-cyan {
+  background: var(--hero-accent);
+  color: var(--ink);
+}
+
+.sfx-pos-1 { top: -24px; right: 110px; transform: rotate(8deg); }
+.sfx-pos-2 { top: -24px; left: 42%; transform: rotate(-7deg); }
+.sfx-boss-hit { top: 44%; left: 44%; opacity: 0; transform: scale(0.5); font-size: 3.4rem; }
+
+/* ================= PANELES INTERACTIVOS DE MISIÓN ================= */
+.mission-panel {
+  position: relative;
+  z-index: 36;
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(155deg, #161433, #0c0a1d);
+  border: 6px solid var(--ink);
+  border-radius: 24px;
+  padding: 26px 28px;
+  box-shadow: 12px 12px 0 var(--ink), inset 0 0 0 3px var(--hero-accent);
+}
+
+.mission-panel.done {
+  box-shadow: 12px 12px 0 var(--ink), inset 0 0 0 4px var(--toxic-green);
+}
+
+.boss-mission {
+  background: linear-gradient(155deg, #21073d, #0a0612);
+  box-shadow: 12px 12px 0 var(--villain-purple), inset 0 0 0 3px var(--toxic-green);
+}
+
+.mission-top {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.mission-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 4px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.mission-top h2 {
+  font-family: var(--font-comic);
+  font-size: 2.3rem;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.mission-result {
+  margin-top: 16px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  min-height: 28px;
+}
+.mission-result.ok { color: var(--toxic-green); }
+.mission-result.warn { color: var(--gold); }
+
+/* Misión 1: Página falsa Roblox/Free Fire */
+.fake-game-site {
+  background: #0d1024;
+  border: 5px solid var(--toxic-green);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.fake-site-bar {
+  background: #1b1133;
+  padding: 10px 14px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.fake-site-body {
+  padding: 20px;
+  text-align: center;
+}
+
+.trap-spot {
+  cursor: pointer;
+  display: inline-block;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 10px 14px;
+  border: 3px dashed var(--gold);
+  border-radius: 12px;
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.trap-spot:hover {
+  transform: scale(1.02);
+  background: rgba(255, 230, 0, 0.18);
+}
+
+.trap-spot.found {
+  background: rgba(57, 255, 20, 0.22);
+  border-style: solid;
+  border-color: var(--toxic-green);
+  color: var(--toxic-green);
+}
+
+.trap-title {
+  font-family: var(--font-comic);
+  font-size: 1.65rem;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.spot-hint {
+  font-size: 0.78rem;
+  background: var(--marvel-red);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+
+/* Misión 2: Simulador Chat TikTok/Instagram */
+.chat-sim-box {
+  max-width: 650px;
+  margin: 0 auto;
+  background: #121024;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.chat-sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #221445;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+.chat-sim-msg {
+  margin: 16px;
+  background: #2b1854;
+  border-left: 5px solid var(--toxic-green);
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.chat-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px 18px;
+}
+
+.choice-btn {
+  cursor: pointer;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #1f2447;
+  color: #ffffff;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.choice-btn:hover {
+  transform: translateX(6px);
+  background: #2f3668;
+}
+
+/* Misión 3: Escáner de enlaces */
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.link-card {
+  background: #111328;
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.link-card.zapped {
+  opacity: 0.45;
+  border-color: var(--toxic-green);
+  transform: scale(0.95);
+}
+
+.link-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  width: fit-content;
+}
+.link-badge.bad { background: var(--villain-purple); color: #fff; }
+.link-badge.good { background: #0284c7; color: #fff; }
+
+.link-url {
+  display: block;
+  background: #06070d;
+  color: var(--toxic-green);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+.link-action-btn {
+  cursor: pointer;
+  background: var(--marvel-red);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 8px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+
+/* Misión 4: Bóveda de Claves */
+.vault-builder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.vault-col {
+  background: rgba(255, 255, 255, 0.05);
+  border: 3px solid rgba(0, 229, 255, 0.35);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+
+.vault-label {
+  display: block;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.vault-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.v-chip {
+  cursor: pointer;
+  background: #ffffff;
+  color: var(--ink);
+  font-weight: 800;
+  padding: 7px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+
+.v-chip.selected {
+  background: var(--hero-accent);
+  transform: scale(1.08);
+}
+
+.vault-status-box {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.vault-key-out {
+  font-family: var(--font-comic);
+  font-size: 2.3rem;
+  letter-spacing: 3px;
+  background: var(--ink);
+  color: var(--hero-accent);
+  padding: 10px;
+  border: 4px solid var(--hero-accent);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.twofa-btn {
+  cursor: pointer;
+  width: 100%;
+  background: #27224a;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 11px 16px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.twofa-btn.on {
+  background: var(--toxic-green);
+  color: var(--ink);
+}
+
+.vault-bar {
+  height: 16px;
+  background: var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+}
+
+.vault-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--marvel-red);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+/* Misión 5: Boss HP Bar & Choices */
+.boss-hp-wrap {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  width: min(86%, 560px);
+  background: rgba(6, 7, 13, 0.9);
+  border: 4px solid var(--toxic-green);
+  border-radius: 14px;
+  padding: 8px 14px;
+}
+
+.boss-hp-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-tech);
+  font-size: 0.9rem;
+  color: var(--toxic-green);
+  margin-bottom: 6px;
+}
+
+.boss-hp-track {
+  height: 18px;
+  background: #1a062e;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.boss-hp-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--villain-purple), var(--toxic-green));
+  transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.boss-choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.boss-choice-btn {
+  cursor: pointer;
+  background: #1a153a;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 14px 18px;
+  border: 4px solid var(--hero-accent);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.16s ease;
+}
+
+.boss-choice-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: #272058;
+}
+
+/* ================= CREDENCIAL FINAL MARVEL ================= */
+.hero-id-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #111838, #1f0a3b);
+  border: 7px solid var(--gold);
+  border-radius: 26px;
+  padding: 28px;
+  box-shadow: 16px 16px 0 var(--ink), 0 0 50px var(--hero-glow);
+}
+
+.id-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.id-clearance {
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  color: var(--toxic-green);
+  letter-spacing: 2px;
+}
+
+.id-card-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.id-avatar-wrap {
+  background: radial-gradient(circle, var(--hero-glow), #070712);
+  border: 5px solid var(--ink);
+  border-radius: 20px;
+  padding: 10px;
+}
+
+.id-avatar-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.id-rank {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-comic);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  padding: 3px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+}
+
+.id-name {
+  font-family: var(--font-comic);
+  font-size: 3.6rem;
+  letter-spacing: 3px;
+  color: var(--hero-accent);
+  line-height: 1.05;
+  margin: 8px 0;
+}
+
+.id-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0;
+  font-size: 1.08rem;
+  color: var(--gold);
+}
+
+.id-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.id-rules span {
+  background: rgba(0, 229, 255, 0.14);
+  border: 2px solid var(--hero-accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.id-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Toast de personaje */
+.actor-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(130px);
+  z-index: 1200;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.02rem;
+  padding: 12px 24px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  max-width: 92vw;
+  text-align: center;
+}
+.actor-toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ================= BOTONES DE SIGUIENTE / ANTERIOR ESTILO MARVEL APP ================= */
+.chapter-nav-row {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 3px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-step-btn {
+  cursor: pointer;
+  font-family: var(--font-comic);
+  font-size: 1.45rem;
+  letter-spacing: 1.5px;
+  padding: 9px 22px;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.16s ease;
+}
+
+.nav-step-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.nav-prev {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.nav-next {
+  background: var(--marvel-red);
+  color: var(--gold);
+  margin-left: auto;
+}
+
+.marvel-reader-dock {
+  position: fixed;
+  bottom: 16px;
+  right: 20px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 7, 16, 0.94);
+  backdrop-filter: blur(10px);
+  border: 4px solid var(--marvel-red);
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.dock-btn {
+  cursor: pointer;
+  background: #1f2447;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 6px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.dock-btn.dock-next {
+  background: var(--marvel-red);
+  color: var(--gold);
+}
+
+.dock-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dock-label {
+  font-family: var(--font-tech);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: #e2e8f0;
+  padding: 0 4px;
+}
+
+@media (max-width: 900px) {
+  .links-grid, .vault-builder, .boss-choices, .id-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .cover-hero, .cover-villain, .pos-left-hero, .pos-right-hero,
+  .pos-right-villain, .pos-left-villain, .boss-hero {
+    width: 220px;
+  }
+  .boss-villain { width: 265px; }
+  .cover-nova, .pos-top-nova { width: 120px; }
+  .comic-bubble { max-width: 250px; font-size: 0.85rem; }
+  .pos-b-tr, .pos-b-br { right: 16px; }
+  .pos-b-tl, .pos-b-bl { left: 16px; }
+}

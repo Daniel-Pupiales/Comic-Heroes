@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER-VERSE: EL DESPERTAR DEL HÉROE — Cómic Interactivo Estilo Marvel</title>
+
+  <!-- Google Fonts estilo Marvel Comics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;700;800&family=Russo+One&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP + ScrollTrigger + Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-cyan">
+  <!-- Flash de impacto estilo Marvel Comics -->
+  <div id="impactFlash" class="impact-flash" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       INTRO CINEMATOGRÁFICA ESTILO MARVEL STUDIOS
+       ========================================================= -->
+  <div id="marvelIntro" class="marvel-intro">
+    <div class="intro-flip-bg"></div>
+    <div class="intro-content">
+      <div class="marvel-red-box">
+        <span class="marvel-logo-text">CYBER-VERSE</span>
+      </div>
+      <div class="marvel-studios-sub">STUDIOS PRESENTA</div>
+      <p class="intro-tagline">Una aventura interactiva donde <strong>TÚ</strong> eres el héroe de la red</p>
+      <div class="intro-hero-setup">
+        <label for="introNameInput" class="intro-label">ESCRIBE TU NOMBRE DE HÉROE:</label>
+        <input id="introNameInput" type="text" maxlength="16" value="ALEX" placeholder="Tu nombre..." class="intro-input" />
+      </div>
+      <button id="enterComicBtn" type="button" class="comic-cta-btn">
+        ⚡ ¡ENTRAR AL CÓMIC CON SONIDO!
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HUD SUPERIOR FIJO ESTILO CÓMIC
+       ========================================================= -->
+  <header class="marvel-hud">
+    <div class="flex items-center gap-3">
+      <span class="hud-marvel-tag">CYBER-VERSE</span>
+      <span class="hud-hero-pill">🦸 <span class="js-hero-name">ALEX</span></span>
+    </div>
+
+    <div class="hud-progress-track" aria-label="Progreso del cómic">
+      <div id="hudProgressFill" class="hud-progress-fill"></div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap justify-end">
+      <div id="shieldHud" class="hud-shield-box" title="Escudos de poder ganados">
+        🛡️ <span id="shieldCount">0</span>/5
+      </div>
+      <button id="voiceAutoBtn" type="button" class="hud-ctrl-btn active" title="Activar o desactivar voces automáticas">
+        🎙️ Voces: ON
+      </button>
+      <button id="sfxToggleBtn" type="button" class="hud-ctrl-btn active" title="Activar o desactivar efectos de sonido">
+        🔊 SFX: ON
+      </button>
+    </div>
+  </header>
+
+  <main class="comic-universe">
+    <!-- =========================================================
+         ESCENA 0: PORTADA MARVEL + PERSONALIZACIÓN DEL HÉROE
+         ========================================================= -->
+    <section class="comic-chapter chapter-cover" id="portada">
+      <div class="panel-stage cover-stage">
+        <div class="panel-frame cover-frame">
+          <img src="assets/bg-cover.png" alt="Ciudad nocturna con rayos verdes y cian" class="panel-bg parallax-bg" data-speed="0.22" />
+          <div class="halftone-mask"></div>
+        </div>
+
+        <!-- Cabecera estilo portada Marvel #1 -->
+        <div class="cover-masthead">
+          <div class="issue-stamp">EDICIÓN ESPECIAL #01 • CIBERSEGURIDAD</div>
+          <h1 class="marvel-comic-title">
+            <span class="title-line-1">EL DESPERTAR</span>
+            <span class="title-line-2">DEL CIBER-HÉROE</span>
+          </h1>
+          <p class="cover-pitch">
+            <strong><span class="js-hero-name">ALEX</span></strong>, el temible villano <strong class="text-toxic">MALWAREX</strong> está atacando <strong>Roblox, Free Fire, TikTok, Instagram y Facebook</strong>. ¡Solo tú puedes detenerlo!
+          </p>
+
+          <!-- Selector rápido de color de traje -->
+          <div class="suit-picker">
+            <span class="suit-label">Tu energía de héroe:</span>
+            <button type="button" class="suit-dot dot-cyan active" data-theme="theme-cyan" title="Energía Cian"></button>
+            <button type="button" class="suit-dot dot-red" data-theme="theme-red" title="Energía Carmesí"></button>
+            <button type="button" class="suit-dot dot-gold" data-theme="theme-gold" title="Energía Dorada"></button>
+          </div>
+        </div>
+
+        <!-- Personajes SALIDOS DE PANTALLA (PNG transparentes) -->
+        <button type="button" class="pop-char cover-hero clickable-char" data-actor="hero" data-depth="0.18" aria-label="Tocar al héroe">
+          <img src="assets/hero-ready.png" alt="Tu personaje héroe" />
+          <span class="char-badge-tag">TÚ (<span class="js-hero-name">ALEX</span>)</span>
+        </button>
+
+        <button type="button" class="pop-char cover-nova clickable-char float-nova" data-actor="nova" data-depth="0.28" aria-label="Tocar a Nova">
+          <img src="assets/nova-drone.png" alt="Nova tu drone aliado" />
+        </button>
+
+        <button type="button" class="pop-char cover-villain clickable-char" data-actor="villain" data-depth="0.2" aria-label="Tocar a Malwarex">
+          <img src="assets/villain-lurk.png" alt="Malwarex el villano" />
+          <span class="char-badge-tag villain-tag">MALWAREX</span>
+        </button>
+
+        <div class="sfx-sticker sfx-cover-boom">¡KRAKOOM!</div>
+
+        <a href="#cap-1" class="scroll-start-pill">
+          DESLIZA PARA COMENZAR LA MISIÓN ⬇
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAPÍTULO 1: ROBLOX Y FREE FIRE (TRAMPA DE PREMIOS GRATIS)
+         ========================================================= -->
+    <section class="comic-chapter" id="cap-1" data-auto-actor="villain" data-auto-line="Jajaja... Robux y diamantes de Free Fire gratis. Caerán directo en mi trampa y robaré sus cuentas.">
+      <div class="chapter-banner">
+        <span class="chap-num">CAPÍTULO 01</span>
+        <span class="chap-name">ROBLOX Y FREE FIRE: ¡LA TRAMPA DE LOS DIAMANTES!</span>
+      </div>
+
+      <div class="panel-stage">
+        <div class="panel-frame slash-left">
+          <img src="assets/bg-gaming.png" alt="Arena gamer de Roblox y Free Fire" class="panel-bg parallax-bg" data-speed="0.18" />
+          <div class="halftone-mask"></div>
+          <div class="marvel-caption cap-tl">
+            MIENTRAS JUGABAS CON TUS AMIGOS EN <strong>ROBLOX</strong> Y <strong>FREE FIRE</strong>, UNA SOMBRA VERDE APARECIÓ EN TU PANTALLA...
+          </div>
+        </div>
+
+        <button type="button" class="pop-char pos-left-hero clickable-char anim-left" data-actor="hero" data-depth="0.15">
+          <img src="assets/hero-ready.png" alt="Héroe en alerta" />
+        </button>
+
+        <button type="button" class="pop-char pos-right-villain clickable-char anim-right" data-actor="villain" data-depth="0.22">
+          <img src="assets/villain-lurk.png" alt="Malwarex riendo con orbe verde" />
+        </button>
+
+        <button type="button" class="pop-char pos-top-nova clickable-char float-nova" data-actor="nova" data-depth="0.28">
+          <img src="assets/nova-drone.png" alt="Nova escaneando el peligro" />
+        </button>
+
+        <div class="comic-bubble bubble-villain pos-b-tr">
+          <div class="bubble-head">
+            <span class="speaker-villain">😈 MALWAREX</span>
+            <button type="button" class="speak-btn" data-actor="villain" data-text="Jajaja, escucha bien. Con este generador falso de Robux y diamantes de Free Fire, me entregarán su contraseña en segundos.">🔊</button>
+          </div>
+          «¡Jajaja! Con este generador falso de <strong>Robux</strong> y <strong>diamantes de Free Fire</strong>, <span class="js-hero-name">ALEX</span> me entregará su cuenta en segundos...»
+        </div>
+
+        <div class="comic-bubble bubble-nova pos-b-bl">
+          <div class="bubble-head">
+            <span class="speaker-nova">🤖 NOVA</span>
+            <button type="button" class="speak-btn" data-actor="nova" data-text="Alerta. Ningún juego oficial regala miles de monedas pidiendo tu contraseña. Encuentra las tres pistas falsas.">🔊</button>
+          </div>
+          «¡Alerta, <span class="js-hero-name">ALEX</span>! Ningún juego oficial regala miles de <strong>Robux o diamantes</strong> pidiendo tu clave. ¡Detecta las 3 trampas!»
+        </div>
+
+        <div class="sfx-sticker sfx-toxic sfx-pos-1">¡GLITCH!</div>
+      </div>
+
+      <!-- MISIÓN 1: DETECTOR DE TRAMPAS EN PÁGINA FALSA DE ROBLOX/FREE FIRE -->
+      <div class="mission-panel" id="mission-1">
+        <div class="mission-top">
+          <span class="mission-tag">🎯 MISIÓN 1 • ROBLOX / FREE FIRE</span>
+          <h2>¡DETECTA LAS 3 SEÑALES DE TRAMPA!</h2>
+          <p>Toca las <strong>3 partes sospechosas</strong> dentro de este anuncio falso de Malwarex para destruirlo (<span id="m1Found">0</span>/3):</p>
+        </div>
+
+        <div class="fake-game-site">
+          <div class="fake-site-bar">
+            <button type="button" class="trap-spot" data-m1="url">
+              🔓 http://robux-diamantes-gratis-ya.xyz <span class="spot-hint">🔍 ¿Sospechoso?</span>
+            </button>
+          </div>
+          <div class="fake-site-body">
+            <button type="button" class="trap-spot trap-title" data-m1="prize">
+              💎 ¡50,000 ROBUX Y DIAMANTES DE FREE FIRE GRATIS EN 10 SEGUNDOS!
+            </button>
+            <p class="text-slate-300 text-sm my-3">¡Apresúrate! Esta oferta secreta desaparece hoy.</p>
+            <button type="button" class="trap-spot trap-input" data-m1="pass">
+              🔑 Escribe aquí tu USUARIO y CONTRASEÑA para recibirlos ya
+            </button>
+          </div>
+        </div>
+
+        <div id="m1Msg" class="mission-result" role="status"></div>
+        <div class="chapter-nav-row">
+          <button type="button" class="nav-step-btn nav-prev" data-go="#portada">◀ Portada</button>
+          <button type="button" class="nav-step-btn nav-next" data-go="#cap-2">SIGUIENTE CAPÍTULO ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAPÍTULO 2: TIKTOK E INSTAGRAM (EL DESCONOCIDO DISFRAZADO)
+         ========================================================= -->
+    <section class="comic-chapter" id="cap-2" data-auto-actor="nova" data-auto-line="Cuidado. En TikTok e Instagram cualquiera puede usar una foto falsa para parecer famoso o de tu edad.">
+      <div class="chapter-banner">
+        <span class="chap-num">CAPÍTULO 02</span>
+        <span class="chap-name">TIKTOK E INSTAGRAM: EL PERFIL FALSO</span>
+      </div>
+
+      <div class="panel-stage">
+        <div class="panel-frame slash-right">
+          <img src="assets/bg-social.png" alt="Ciudad de pantallas de TikTok e Instagram" class="panel-bg parallax-bg" data-speed="0.18" />
+          <div class="halftone-mask"></div>
+          <div class="marvel-caption cap-tr">
+            EN <strong>TIKTOK</strong> E <strong>INSTAGRAM</strong>, MALWAREX SE DISFRAZÓ DE UN CREADOR FAMOSO Y TE ENVIÓ UN MENSAJE PRIVADO...
+          </div>
+        </div>
+
+        <button type="button" class="pop-char pos-left-villain clickable-char anim-left" data-actor="villain" data-depth="0.2">
+          <img src="assets/villain-lurk.png" alt="Malwarex disfrazado en redes" />
+        </button>
+
+        <button type="button" class="pop-char pos-right-hero clickable-char anim-right" data-actor="hero" data-depth="0.16">
+          <img src="assets/hero-action.png" alt="Héroe en pose de acción con escudo" />
+        </button>
+
+        <div class="comic-bubble bubble-villain pos-b-tl">
+          <div class="bubble-head">
+            <span class="speaker-villain">😈 PERFIL FALSO (MALWAREX)</span>
+            <button type="button" class="speak-btn" data-actor="villain" data-text="Hola, vi tus videos en TikTok. Si me envías una foto con el uniforme de tu escuela y me dices dónde vives, te mando un regalo sorpresa.">🔊</button>
+          </div>
+          «¡Hola <span class="js-hero-name">ALEX</span>! Vi tu perfil en <strong>TikTok</strong> e <strong>Instagram</strong>. Mándame una foto con el uniforme de tu escuela y tu dirección para enviarte un premio...»
+        </div>
+
+        <div class="comic-bubble bubble-hero pos-b-br">
+          <div class="bubble-head">
+            <span class="speaker-hero">🦸 <span class="js-hero-name">ALEX</span></span>
+            <button type="button" class="speak-btn" data-actor="hero" data-text="Un momento. Nunca envío fotos privadas ni digo dónde estudio o vivo a desconocidos de internet.">🔊</button>
+          </div>
+          «¡Un momento! En internet cualquiera puede fingir ser otra persona. ¡Nunca comparto fotos privadas ni el lugar donde vivo o estudio!»
+        </div>
+
+        <div class="sfx-sticker sfx-cyan sfx-pos-2">¡ESCUDO!</div>
+      </div>
+
+      <!-- MISIÓN 2: SIMULADOR DE CHAT DE TIKTOK / INSTAGRAM -->
+      <div class="mission-panel" id="mission-2">
+        <div class="mission-top">
+          <span class="mission-tag">📱 MISIÓN 2 • TIKTOK / INSTAGRAM</span>
+          <h2>¡RESPONDE COMO UN VERDADERO HÉROE!</h2>
+          <p>Un desconocido con perfil llamativo te escribe por mensaje privado. Elige la acción segura:</p>
+        </div>
+
+        <div class="chat-sim-box">
+          <div class="chat-sim-header">
+            <span>💬 Mensaje Directo • @MegaInfluencer_Real99</span>
+            <span class="text-xs bg-pink-600 px-2 py-1 rounded-full font-bold">DESCONOCIDO</span>
+          </div>
+          <div class="chat-sim-msg">
+            «Oye, no le digas a tus papás que es sorpresa 😉. Solo pásame tu foto en la escuela y tu dirección exacta.»
+          </div>
+          <div class="chat-choices">
+            <button type="button" class="choice-btn choice-bad" id="m2Bad1">
+              📸 Mandarle la foto para ganar el premio
+            </button>
+            <button type="button" class="choice-btn choice-bad" id="m2Bad2">
+              📍 Decirle solo el nombre de mi escuela
+            </button>
+            <button type="button" class="choice-btn choice-good" id="m2Good">
+              🚫 No responder, bloquear, reportar y avisar a un adulto de confianza
+            </button>
+          </div>
+        </div>
+
+        <div id="m2Msg" class="mission-result" role="status"></div>
+        <div class="chapter-nav-row">
+          <button type="button" class="nav-step-btn nav-prev" data-go="#cap-1">◀ Capítulo 1</button>
+          <button type="button" class="nav-step-btn nav-next" data-go="#cap-3">SIGUIENTE CAPÍTULO ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAPÍTULO 3: FACEBOOK Y WHATSAPP (EL ENLACE ENVENENADO)
+         ========================================================= -->
+    <section class="comic-chapter" id="cap-3" data-auto-actor="villain" data-auto-line="Tomé el Facebook de uno de tus contactos. Ahora te enviaré un enlace envenenado para infectar tu celular.">
+      <div class="chapter-banner">
+        <span class="chap-num">CAPÍTULO 03</span>
+        <span class="chap-name">FACEBOOK Y WHATSAPP: EL ENLACE ENVENENADO</span>
+      </div>
+
+      <div class="panel-stage">
+        <div class="panel-frame slash-left">
+          <img src="assets/bg-links.png" alt="Callejón digital morado y verde tóxico" class="panel-bg parallax-bg" data-speed="0.18" />
+          <div class="halftone-mask"></div>
+          <div class="marvel-caption cap-tl">
+            MALWAREX ROBÓ EL <strong>FACEBOOK</strong> DE UN CONOCIDO Y ESTÁ ENVIANDO ENLACES TRAMPA CON MENSAJES QUE DAN CURIOSIDAD...
+          </div>
+        </div>
+
+        <button type="button" class="pop-char pos-left-hero clickable-char anim-left" data-actor="hero" data-depth="0.16">
+          <img src="assets/hero-action.png" alt="Héroe escaneando enlaces" />
+        </button>
+
+        <button type="button" class="pop-char pos-right-villain clickable-char anim-right" data-actor="villain" data-depth="0.22">
+          <img src="assets/villain-lurk.png" alt="Malwarex lanzando enlaces venenosos" />
+        </button>
+
+        <div class="comic-bubble bubble-villain pos-b-tr">
+          <div class="bubble-head">
+            <span class="speaker-villain">😈 MALWAREX</span>
+            <button type="button" class="speak-btn" data-actor="villain" data-text="Mira este video donde sales tú. Con un solo clic en este enlace extraño, controlaré tu cuenta de Facebook y WhatsApp.">🔊</button>
+          </div>
+          «"¡Oye, mira este video donde sales tú 😱!" Con un solo clic en mi enlace raro de <strong>Facebook</strong> o <strong>WhatsApp</strong>, tomaré el control...»
+        </div>
+
+        <div class="comic-bubble bubble-nova pos-b-bl">
+          <div class="bubble-head">
+            <span class="speaker-nova">🤖 NOVA</span>
+            <button type="button" class="speak-btn" data-actor="nova" data-text="Activa el escáner de rayos X. Destruye los enlaces falsos y deja pasar solo el sitio oficial.">🔊</button>
+          </div>
+          «¡<span class="js-hero-name">ALEX</span>, usa mi escáner! Destruye los <strong>2 enlaces envenenados</strong> y protege el enlace seguro.»
+        </div>
+
+        <div class="sfx-sticker sfx-toxic sfx-pos-1">¡PELIGRO!</div>
+      </div>
+
+      <!-- MISIÓN 3: ESCÁNER DE ENLACES -->
+      <div class="mission-panel" id="mission-3">
+        <div class="mission-top">
+          <span class="mission-tag">🔎 MISIÓN 3 • FACEBOOK / WHATSAPP</span>
+          <h2>¡ESCÁNER DE ENLACES DE NOVA!</h2>
+          <p>Haz clic en <strong>DESTRUIR</strong> solo en los enlaces peligrosos (<span id="m3Destroyed">0</span>/2 eliminados):</p>
+        </div>
+
+        <div class="links-grid">
+          <div class="link-card" data-toxic="true">
+            <div class="link-badge bad">Mensaje en Facebook</div>
+            <p class="link-quote">«¡Mira este video donde sales tú! 😱»</p>
+            <code class="link-url">http://faceb00k-video-secreto.ru/login</code>
+            <button type="button" class="link-action-btn">💥 DESTRUIR TRAMPA</button>
+          </div>
+
+          <div class="link-card" data-toxic="false">
+            <div class="link-badge good">Página oficial del colegio</div>
+            <p class="link-quote">«Calendario escolar publicado oficialmente»</p>
+            <code class="link-url">https://www.roblox.com/support</code>
+            <button type="button" class="link-action-btn">💥 DESTRUIR TRAMPA</button>
+          </div>
+
+          <div class="link-card" data-toxic="true">
+            <div class="link-badge bad">Mensaje en WhatsApp</div>
+            <p class="link-quote">«¡Recarga GRATIS tu cuenta de Free Fire aquí!»</p>
+            <code class="link-url">http://free-fire-regalo-hoy.xyz/clave</code>
+            <button type="button" class="link-action-btn">💥 DESTRUIR TRAMPA</button>
+          </div>
+        </div>
+
+        <div id="m3Msg" class="mission-result" role="status"></div>
+        <div class="chapter-nav-row">
+          <button type="button" class="nav-step-btn nav-prev" data-go="#cap-2">◀ Capítulo 2</button>
+          <button type="button" class="nav-step-btn nav-next" data-go="#cap-4">SIGUIENTE CAPÍTULO ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAPÍTULO 4: LA BÓVEDA DE CONTRASEÑAS Y DOBLE CANDADO
+         ========================================================= -->
+    <section class="comic-chapter" id="cap-4" data-auto-actor="hero" data-auto-line="Si uso la misma contraseña fácil en Roblox, TikTok, Instagram y Facebook, Malwarex entrará a todo. Hora de crear una clave invencible.">
+      <div class="chapter-banner">
+        <span class="chap-num">CAPÍTULO 04</span>
+        <span class="chap-name">LA BÓVEDA: CLAVES INVENCIBLES + DOBLE CANDADO</span>
+      </div>
+
+      <div class="panel-stage">
+        <div class="panel-frame slash-right">
+          <img src="assets/bg-vault.png" alt="Bóveda futurista de seguridad con candado gigante" class="panel-bg parallax-bg" data-speed="0.16" />
+          <div class="halftone-mask"></div>
+          <div class="marvel-caption cap-tr">
+            EN LA BASE SECRETA, <strong><span class="js-hero-name">ALEX</span></strong> Y <strong>NOVA</strong> BLINDAN TODAS LAS CUENTAS ANTES DEL ATAQUE FINAL...
+          </div>
+        </div>
+
+        <button type="button" class="pop-char pos-left-hero clickable-char anim-left" data-actor="hero" data-depth="0.15">
+          <img src="assets/hero-ready.png" alt="Héroe en la bóveda" />
+        </button>
+
+        <button type="button" class="pop-char pos-top-nova clickable-char float-nova" data-actor="nova" data-depth="0.26">
+          <img src="assets/nova-drone.png" alt="Nova activando el doble candado" />
+        </button>
+
+        <div class="comic-bubble bubble-hero pos-b-br">
+          <div class="bubble-head">
+            <span class="speaker-hero">🦸 <span class="js-hero-name">ALEX</span></span>
+            <button type="button" class="speak-btn" data-actor="hero" data-text="Nunca usaré 1 2 3 4 5 6 ni mi fecha de nacimiento. Crearé una clave fuerte y encenderé el doble candado.">🔊</button>
+          </div>
+          «¡Nada de usar <strong>123456</strong> ni mi cumpleaños! Cada cuenta importante merece una clave fuerte y el <strong>Doble Candado</strong>.»
+        </div>
+
+        <div class="comic-bubble bubble-nova pos-b-tl">
+          <div class="bubble-head">
+            <span class="speaker-nova">🤖 NOVA</span>
+            <button type="button" class="speak-btn" data-actor="nova" data-text="El doble candado envía un código secreto al celular. Así, aunque Malwarex robe tu clave, no podrá entrar.">🔊</button>
+          </div>
+          «El <strong>Doble Candado</strong> envía un código extra al celular. ¡Así nadie entra aunque adivine tu contraseña!»
+        </div>
+      </div>
+
+      <!-- MISIÓN 4: FORJADOR DE CLAVE + DOBLE CANDADO -->
+      <div class="mission-panel" id="mission-4">
+        <div class="mission-top">
+          <span class="mission-tag">🔐 MISIÓN 4 • BÓVEDA DE CUENTAS</span>
+          <h2>¡FORJA TU CLAVE NIVEL VENGADOR!</h2>
+          <p>Elige 1 palabra + 1 número + 1 símbolo y enciende el <strong>Doble Candado</strong>:</p>
+        </div>
+
+        <div class="vault-builder">
+          <div class="vault-col">
+            <span class="vault-label">1. Palabra</span>
+            <div class="vault-chips" data-part="w">
+              <button type="button" class="v-chip" data-val="Pantera">🐆 Pantera</button>
+              <button type="button" class="v-chip" data-val="Galaxia">🌌 Galaxia</button>
+              <button type="button" class="v-chip" data-val="Titan">⚡ Titan</button>
+            </div>
+          </div>
+          <div class="vault-col">
+            <span class="vault-label">2. Número</span>
+            <div class="vault-chips" data-part="n">
+              <button type="button" class="v-chip" data-val="79">79</button>
+              <button type="button" class="v-chip" data-val="46">46</button>
+              <button type="button" class="v-chip" data-val="83">83</button>
+            </div>
+          </div>
+          <div class="vault-col">
+            <span class="vault-label">3. Símbolo</span>
+            <div class="vault-chips" data-part="s">
+              <button type="button" class="v-chip" data-val="!">!</button>
+              <button type="button" class="v-chip" data-val="#">#</button>
+              <button type="button" class="v-chip" data-val="$">$</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vault-status-box">
+          <div id="vaultKeyOut" class="vault-key-out">_ _ _ _ _ _</div>
+          <button type="button" id="twoFactorBtn" class="twofa-btn">
+            🔒 Activar Doble Candado (Código al celular): APAGADO
+          </button>
+          <div class="vault-bar"><div id="vaultFill" class="vault-fill"></div></div>
+        </div>
+
+        <div id="m4Msg" class="mission-result" role="status"></div>
+        <div class="chapter-nav-row">
+          <button type="button" class="nav-step-btn nav-prev" data-go="#cap-3">◀ Capítulo 3</button>
+          <button type="button" class="nav-step-btn nav-next" data-go="#cap-5">⚔️ IR A LA BATALLA FINAL ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAPÍTULO 5: ¡BATALLA FINAL CONTRA MALWAREX! (BOSS FIGHT)
+         ========================================================= -->
+    <section class="comic-chapter chapter-boss" id="cap-5" data-auto-actor="villain" data-auto-line="Basta de juegos. Te enfrentarás a todo mi poder oscuro. Nadie puede vencer a Malwarex.">
+      <div class="chapter-banner boss-banner">
+        <span class="chap-num">⚡ BATALLA FINAL</span>
+        <span class="chap-name">¡<span class="js-hero-name">ALEX</span> VS. MALWAREX OVERDRIVE!</span>
+      </div>
+
+      <div class="panel-stage boss-stage" id="bossStage">
+        <div class="panel-frame boss-frame">
+          <img src="assets/bg-boss.png" alt="Fortaleza oscura con rayos verdes y morados" class="panel-bg parallax-bg" data-speed="0.16" />
+          <div class="halftone-mask"></div>
+        </div>
+
+        <!-- Barra de vida del Villano -->
+        <div class="boss-hp-wrap">
+          <div class="boss-hp-label">
+            <span>😈 MALWAREX — ENERGÍA OSCURA</span>
+            <span id="bossHpText">100%</span>
+          </div>
+          <div class="boss-hp-track">
+            <div id="bossHpBar" class="boss-hp-bar"></div>
+          </div>
+        </div>
+
+        <!-- Héroe saltando a la batalla -->
+        <button type="button" class="pop-char boss-hero clickable-char" id="bossHeroEl" data-actor="hero" data-depth="0.14">
+          <img src="assets/hero-action.png" alt="Héroe atacando con escudo de energía" />
+        </button>
+
+        <!-- MALWAREX GIGANTE EN POSE BOSS -->
+        <button type="button" class="pop-char boss-villain clickable-char" id="bossVillainEl" data-actor="villain" data-depth="0.2">
+          <img src="assets/villain-boss.png" alt="Malwarex en forma gigante de jefe final" />
+        </button>
+
+        <div class="sfx-sticker sfx-toxic sfx-boss-hit" id="bossSfx">¡ZAS!</div>
+      </div>
+
+      <!-- PANEL DE COMBATE FINAL (3 RONDAS) -->
+      <div class="mission-panel boss-mission" id="mission-5">
+        <div class="mission-top">
+          <span class="mission-tag bg-green-400 text-black">⚔️ MISIÓN FINAL • 3 ATAQUES</span>
+          <h2 id="bossRoundTitle">RONDA 1 DE 3: ¡MALWAREX ATACA TU FREE FIRE!</h2>
+          <p id="bossPrompt" class="text-lg font-semibold text-white mt-2">
+            Malwarex lanza un enlace en un chat de Free Fire prometiendo skins legendarias gratis si inicias sesión allí. ¿Cómo contraatacas?
+          </p>
+        </div>
+
+        <div id="bossChoices" class="boss-choices"></div>
+        <div id="m5Msg" class="mission-result" role="status"></div>
+        <div class="chapter-nav-row">
+          <button type="button" class="nav-step-btn nav-prev" data-go="#cap-4">◀ Capítulo 4</button>
+          <button type="button" class="nav-step-btn nav-next" data-go="#cap-6">🏆 VER MI CREDENCIAL ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAPÍTULO 6: CREDENCIAL OFICIAL DE HÉROE MARVEL-STYLE
+         ========================================================= -->
+    <section class="comic-chapter chapter-finale" id="cap-6">
+      <div class="hero-id-card" id="heroIdCard">
+        <div class="id-card-top">
+          <span class="hud-marvel-tag">CYBER-VERSE</span>
+          <span class="id-clearance">NIVEL OMEGA • VERIFICADO</span>
+        </div>
+
+        <div class="id-card-grid">
+          <div class="id-avatar-wrap">
+            <img src="assets/hero-ready.png" alt="Avatar del héroe" class="id-avatar-img" />
+          </div>
+          <div class="id-info">
+            <div class="id-rank" id="finalRank">🏆 GUARDIÁN DE LA RED</div>
+            <h2 class="id-name js-hero-name">ALEX</h2>
+            <p class="id-summary">
+              Defensor oficial contra trampas en <strong>Roblox, Free Fire, TikTok, Instagram, Facebook y WhatsApp</strong>.
+            </p>
+            <div class="id-stats">
+              <div>🛡️ Escudos ganados: <strong id="finalShields">0 / 5</strong></div>
+              <div>😈 Malwarex: <strong id="finalBossState">En acecho</strong></div>
+            </div>
+            <div class="id-rules">
+              <span>✅ No doy claves ni por premios</span>
+              <span>✅ Bloqueo desconocidos</span>
+              <span>✅ Uso claves fuertes y Doble Candado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="id-actions">
+          <button type="button" id="finalFireworksBtn" class="comic-cta-btn">🎉 ¡CELEBRAR VICTORIA!</button>
+          <button type="button" id="restartComicBtn" class="comic-secondary-btn">🔄 Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra flotante estilo Marvel Comics App (Anterior / Capítulo actual / Siguiente) -->
+  <nav class="marvel-reader-dock" aria-label="Navegación de capítulos del cómic">
+    <button type="button" id="dockPrevBtn" class="dock-btn">◀ Anterior</button>
+    <span id="dockChapterLabel" class="dock-label">PORTADA (1 / 7)</span>
+    <button type="button" id="dockNextBtn" class="dock-btn dock-next">Siguiente ▶</button>
+  </nav>
+
+  <!-- Toast animado cuando tocas a un personaje -->
+  <div id="actorToast" class="actor-toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
